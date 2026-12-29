@@ -1,0 +1,51 @@
+{
+  "oru_catalog_version": "1.0",
+  "catalog_id": "org.oru.official-showcase",
+  "title": "Oru Studio Open Directory",
+  "description": "Official showcase catalog of Oru-compatible static websites and independent writers. Paste this URL into Oru Studio → 🧭 Explore → Catalogs.",
+  "curator": {
+    "name": "Oru Ecosystem",
+    "url": "https://github.com/seyalco/Oru-Studio"
+  },
+  "icon": "🧭",
+  "language": "multi",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "entries": [
+    {
+      "title": "Oru Studio — Docs, Story & Guides",
+      "url": "https://seyalco.github.io/Oru-Studio-Site/",
+      "kind": "oru",
+      "author": "Oru Ecosystem",
+      "description": "Official interactive guide, origin story, AI static-site prompts, and zero-PC Android tutorials for Oru Studio.",
+      "language": "en",
+      "dir": "ltr",
+      "tags": ["oru", "docs", "guides", "indieweb"],
+      "format": "book",
+      "featured_note": "Dogfooded as a bilingual offline .oru book + RSS feed."
+    },
+    {
+      "title": "Seyalcraft (فارسی)",
+      "url": "https://fa.seyalcraft.net",
+      "kind": "oru",
+      "author": "Seyal",
+      "description": "نوشته‌ها، یادداشت‌ها و مقالات عمیق با پشتیبانی کامل از نسخه آفلاین .oru و تعامل خوانندگان.",
+      "language": "fa",
+      "dir": "rtl",
+      "tags": ["persian", "essays", "tech", "oru"],
+      "format": "article",
+      "featured_note": "Reference Level-2 Varen-Astrocore website."
+    },
+    {
+      "title": "Seyal Writes (English)",
+      "url": "https://en.seyalcraft.net",
+      "kind": "oru",
+      "author": "Seyal",
+      "description": "Independent writing, essays, and threads published with full offline .oru editions.",
+      "language": "en",
+      "dir": "ltr",
+      "tags": ["english", "essays", "indieweb", "oru"],
+      "format": "article",
+      "featured_note": "Switch freely between 📰 Feed and 📖 Book inside Oru Studio."
+    }
+  ]
+}

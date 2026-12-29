@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>آموزش‌ها و پرامپت‌های آماده AI — Oru Studio</title>
+  <meta name="description" content="آموزش عملی: ساخت سایت استاتیک با AI روی اندروید بدون نیاز به کامپیوتر و آسترو، خروجی گرفتن قالب zip با AI، اشتراک ویس با ابزار TTS، و انتشار کاتالوگ باز." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="../assets/logo.png" alt="لوگوی Oru Studio" />
+        <span>Oru Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="./index.html">خانه</a>
+        <a href="./story.html">داستان شکل‌گیری</a>
+        <a class="active" href="./guides.html">آموزش و پرامپت‌های AI</a>
+        <a href="./use-cases.html">کاربردها</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-sm" href="../guides.html" lang="en">🌐 EN</a>
+        <button class="btn btn-sm" type="button" data-theme-toggle aria-label="تغییر تم">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/seyalco/Oru-Studio/releases" target="_blank" rel="noopener noreferrer">⬇ دانلود</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:3rem 2rem;">
+    <div class="section-head">
+      <span class="pill pill-emerald">🛠 راهنماهای عملی گام‌به‌گام</span>
+      <h1>آموزش‌ها و پرامپت‌های آماده AI</h1>
+      <p>چطور بدون کامپیوتر روی اندروید وب‌سایت استاتیک بسازید، با AI خروجی <code>.zip</code> بگیرید، ویس‌هایتان را به ابزار TTS بفرستید و کاتالوگ باز منتشر کنید.</p>
+    </div>
+
+    <!-- آموزش ۱: اندروید بدون کامپیوتر و بدون آسترو -->
+    <section id="android-no-pc" class="guide-block">
+      <span class="pill pill-emerald">📱 بدون نیاز به PC · بدون نیاز به آسترو · اندروید و دسکتاپ</span>
+      <h3 style="margin-block-start:0.5rem;">۱. ساخت و انتشار وب‌سایت استاتیک فقط با گوشی اندروید (با فایل‌های مجزا و AI)</h3>
+      <p>برای داشتن یک وب‌سایت استاتیک شخصی اصلاً نیازی به لپ‌تاپ، نصب Astro یا حتی ساختن فایل <code>.zip</code> ندارید! از بخش جدید <strong>📁 Build Site (Files / AI)</strong> درون خود Oru Studio استفاده کنید:</p>
+      <ol class="steps-list">
+        <li>در گوشی خود، اپلیکیشن هوش مصنوعی دلخواه‌تان (Gemini، ChatGPT، Claude و...) را باز کنید و پرامپت زیر را کپی و ارسال کنید تا فایل <code>index.html</code> (و در صورت نیاز <code>style.css</code> و <code>app.js</code>) را برایتان بنویسد.</li>
+        <li>در <strong>Oru Studio</strong> وارد بخش <strong>📥 Offline Library ← 📁 Build Site (Files / AI)</strong> شوید.</li>
+        <li>عنوان سایت و زبان آن (مثلاً فارسی RTL) را انتخاب کنید و روی <strong>📁 Create Site Folder &amp; Open File Manager</strong> بزنید.</li>
+        <li>روی <strong>✨ Paste / New Text File</strong> بزنید، نام فایل را <code>index.html</code> (یا <code>style.css</code> یا <code>about/index.html</code>) وارد کنید، کد تولیدشده توسط AI را بچسبانید و روی <strong>💾 Save &amp; Pack .oru</strong> کلیک کنید.</li>
+        <li>برای اضافه کردن عکس، فونت یا فایل‌های دیگر کافی است روی <strong>⬆️ Upload Files</strong> بزنید (و اگر خواستید نام زیرپوشه مثل <code>assets/</code> را مشخص کنید) و یک یا چند فایل را مستقیم از حافظه گوشی انتخاب کنید.</li>
+        <li>با هر ذخیره، Oru Studio خودکار پوشه وب‌سایت شما را به یک کتاب آفلاین <code>.oru</code> بسته‌بندی می‌کند! هر زمان خواستید می‌توانید آن را در <strong>📖 Book Viewer</strong> ببینید، خروجی <strong>⬇ Export .oru</strong> یا <strong>⬇ Export .zip</strong> بگیرید (آماده آپلود روی هر هاست)، یا با <strong>📱 Share QR</strong> به دستگاه دیگر بفرستید.</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>✨ پرامپت آماده برای ساخت سایت استاتیک روی گوشی (کپی و ارسال به AI)</span>
+          <button class="btn btn-sm" type="button" data-copy-target="#prompt-android-fa" data-copied-label="✓ کپی شد">📋 کپی پرامپت</button>
+        </div>
+        <pre id="prompt-android-fa">یک وب‌سایت استاتیک زیبا، سبک و کاملاً آفلاین با موضوع [موضوع وب‌سایت شما] برای اجرا در Oru Studio بنویس.
+شرایط مهم:
+- خروجی را در قالب فایل‌های مجزا و تمیز (`index.html` و در صورت نیاز `style.css` و `app.js`) تحویل بده تا بتوانم مستقیم در Oru Studio کپی کنم.
+- از هیچ لینک CDN خارجی (فونت یا کتابخانه آنلاین) استفاده نکن تا ۱۰۰٪ آفلاین کار کند.
+- ساختار صفحه فارسی و راست‌به‌چپ باشد (`&lt;html lang="fa" dir="rtl"&gt;`) و تگ‌های `&lt;title&gt;` و `&lt;meta name="description"&gt;` دقیق داشته باشد.
+- تم تیره و روشن را با `data-theme` پشتیبانی کند و به پیام `oru:theme` از طریق `window.addEventListener('message', ...)` واکنش نشان دهد.
+- تمام لینک‌های داخلی نسبی باشند (`./style.css` و `./assets/...`).</pre>
+      </div>
+    </section>
+
+    <!-- آموزش ۲: گرفتن خروجی .zip با AI و میزبانی در Oru Studio -->
+    <section id="ai-zip" class="guide-block">
+      <span class="pill pill-accent">📦 خروجی .zip با هوش مصنوعی یا Astro / Vite / Hugo</span>
+      <h3 style="margin-block-start:0.5rem;">۲. گرفتن خروجی <code>.zip</code> از وب‌سایت استاتیک با AI و آپلود یا سابسکریپشن در Oru Studio</h3>
+      <p>اگر با یک ایجنت هوش مصنوعی (مثل Antigravity، Cursor، Claude Code یا ChatGPT) یا با ابزارهایی مثل Astro و Vite وب‌سایت ساخته‌اید:</p>
+      <ol class="steps-list">
+        <li>پوشه خروجی سایت (<code>dist/</code> یا <code>public/</code>) را فشرده (<code>.zip</code>) کنید یا از AI بخواهید مستقیم فایل <code>site.zip</code> را بسازد.</li>
+        <li>در Oru Studio وارد <strong>📥 Offline Library ← 📦 Upload .zip / .oru</strong> شوید و فایل <code>.zip</code> را بکشید و رها کنید.</li>
+        <li>Oru Studio خودکار پوشه‌های اضافی (مثل <code>dist/</code>) را باز می‌کند، مسیرهای ریشه‌محور HTML و CSS (مثل <code>/assets/...</code> و <code>url("/fonts/...")</code>) را به مسیر نسبی آفلاین تبدیل می‌کند و کتاب <code>.oru</code> شما آماده خواندن و اشتراک‌گذاری است.</li>
+        <li><strong>لینک سابسکریپشن `.zip` می‌خواهید؟</strong> فایل <code>site.zip</code> را روی GitHub Releases، Cloudflare R2، Dropbox یا هر سرور HTTPS بگذارید و لینکش را در تب <strong>🌐 Subscribe by Link</strong> وارد کنید؛ Oru Studio با درخواست سبک <code>HEAD</code> متوجه نسخه جدید می‌شود و خودکار آپدیت می‌گیرد.</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>✨ پرامپت آماده برای تحویل گرفتن بسته zip استاندارد از ایجنت AI</span>
+          <button class="btn btn-sm" type="button" data-copy-target="#prompt-zip-fa" data-copied-label="✓ کپی شد">📋 کپی پرامپت</button>
+        </div>
+        <pre id="prompt-zip-fa">یک وب‌سایت استاتیک کامل درباره [موضوع پروژه] بساز و خروجی نهایی (build شده) آن را در فایل `site.zip` فشرده کن تا مستقیم در Oru Studio آپلود کنم.
+چک‌لیست پیش از ساخت zip:
+۱. فایل `index.html` در ریشه آرشیو (یا داخل یک پوشه واحد مثل `dist/`) باشد.
+۲. همه فایل‌های CSS، JS، تصاویر و فونت‌ها داخل خود آرشیو باشند (بدون وابستگی اجباری به CDN).
+۳. تگ‌های `&lt;title&gt;`، `&lt;meta name="description"&gt;` و `&lt;html lang="fa" dir="rtl"&gt;` به‌درستی تنظیم شده باشند.
+۴. لینک شکسته نداشته باشد و بدون نیاز به سرور بک‌اند، ۱۰۰٪ آفلاین کار کند.</pre>
+      </div>
+    </section>
+
+    <!-- آموزش ۳: راست‌کلیک روی ویس و ارسال به TTS -->
+    <section id="media-tts" class="guide-block">
+      <span class="pill pill-accent">🎙️ اشتراک‌گذاری ویس و رسانه با ابزارهای TTS / تبدیل گفتار به متن</span>
+      <h3 style="margin-block-start:0.5rem;">۳. راست‌کلیک (یا دکمه <code>📤</code>) روی ویس‌ها و مدیا برای ارسال به هر نرم‌افزار دیگر</h3>
+      <p>هیچ فایل صوتی، تصویری یا ویدیویی درون Oru Studio زندانی نیست:</p>
+      <ol class="steps-list">
+        <li>در هر <strong>تاپیک</strong>، بخش <strong>🗂️ Media &amp; Voice Vault</strong> یا پنل <strong>Topic Inspector</strong>، روی هر ویس، عکس، ویدیو یا فایل <strong>راست‌کلیک</strong> کنید (یا روی دکمه کوچک <strong><code>📤</code></strong> کنار پخش‌کننده ویس بزنید).</li>
+        <li>گزینه <strong>📤 Share to App (TTS / External)…</strong> را انتخاب کنید:
+          <ul>
+            <li><strong>در اندروید:</strong> منوی اشتراک‌گذاری بومی اندروید (<code>Intent.ACTION_SEND</code>) باز می‌شود و می‌توانید ویس را با یک لمس مستقیم به اپلیکیشن‌های تبدیل ویس به متن (TTS/STT/Whisper)، تلگرام یا هر برنامه دیگر بفرستید.</li>
+            <li><strong>در دسکتاپ:</strong> پوشه فایل روی سیستم باز شده و مسیر دقیق فایل در کلیپ‌بورد کپی می‌شود؛ همچنین در منوی راست‌کلیک گزینه‌های <strong>📂 باز کردن با برنامه پیش‌فرض</strong>، <strong>📁 نمایش در فایل‌منیجر</strong>، <strong>📋 کپی مسیر فایل</strong> و <strong>⬇ دانلود</strong> در دسترس است.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- آموزش ۴: کاتالوگ باز و Webring -->
+    <section id="catalogs" class="guide-block">
+      <span class="pill pill-emerald">🧭 اکسپلور غیرمتمرکز · بدون سرور مرکزی</span>
+      <h3 style="margin-block-start:0.5rem;">۴. ساخت کاتالوگ باز (<code>oru-catalog.json</code>) و حلقه توصیه نویسندگان</h3>
+      <ol class="steps-list">
+        <li><strong>تبدیل کتابخانه شخصی به کاتالوگ:</strong> در <strong>🧭 Explore ← Catalogs &amp; Webring</strong> روی <strong>📤 Export Catalog JSON</strong> (یا <strong>📤 Export OPML</strong>) کلیک کنید و فایل خروجی را روی GitHub Pages بگذارید یا برای دوستانتان بفرستید تا با یک کلیک کل قفسه پیشنهادی شما را ایمپورت کنند.</li>
+        <li><strong>معرفی نویسندگان محبوب در کتاب خودتان (Webring):</strong> در تنظیمات <strong>☁️ Publish</strong> تگ‌های کشف و لیست سایت‌های پیشنهادی (<code>عنوان | https://url</code>) را وارد کنید تا هنگام انتشار در <code>oru-feed.json</code> ثبت شده و در تب Explore خوانندگان شما نمایش داده شود.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Oru Studio</strong> · متن‌باز با مجوز Apache-2.0</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="./index.html">خانه</a>
+        <a href="./story.html">داستان شکل‌گیری</a>
+        <a href="./use-cases.html">کاربردها</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

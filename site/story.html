@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Story Behind Oru Studio — From Scattered Voice Memos to a Calm Web</title>
+  <meta name="description" content="The narrative journey of how Oru Studio evolved from a personal voice-memo frustration and dissatisfaction with social media cages into an offline .oru book studio and decentralized reader." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/logo.png" alt="Oru Studio logo" />
+        <span>Oru Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./story.html">The Story</a>
+        <a href="./guides.html">Guides &amp; AI Recipes</a>
+        <a href="./use-cases.html">Use Cases</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-sm" href="./fa/story.html" lang="fa">🇮🇷 فارسی</a>
+        <button class="btn btn-sm" type="button" data-theme-toggle aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/seyalco/Oru-Studio/releases" target="_blank" rel="noopener noreferrer">⬇ Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:3rem 2rem;">
+    <div class="section-head">
+      <span class="pill pill-accent">📖 Origin Story</span>
+      <h1>How Oru Studio Came to Be</h1>
+      <p>Every tool reflects the friction that created it. This is the real story — chapter by chapter — of how two everyday frustrations grew into an open, offline-first ecosystem.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">Chapter 1</span>
+          <span class="pill">The Spark: Voice Memos &amp; Walled Gardens</span>
+        </div>
+        <h3>“Why do I need four apps just to keep one organized voice journal?”</h3>
+        <p>The seed of Oru Studio started with a deeply personal itch. Recording a quick voice thought meant opening a separate recorder app, renaming the file manually, moving it into folders, and still ending up with a lifeless list of audio files with no captions, no context, and no links to related notes.</p>
+        <p>Meanwhile, people were using Telegram "Saved Messages" and private channels as notebooks — because messengers feel fast, fluid, and alive — yet trapped inside a proprietary platform where exporting breaks structure and rich interactive content is impossible.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">Chapter 2</span>
+          <span class="pill">The Format: Portable Interactive Web Books (.oru)</span>
+        </div>
+        <h3>Separating the open format from the studio</h3>
+        <p>Instead of building yet another locked-in note app or a fragile PDF generator, the architecture split cleanly into layers: <strong>Oru-Format</strong> (a deterministic ZIP-based offline web archive with zero-extract HTTP 206 media streaming and strict offline CSP) and <strong>Oru-Maker-Core</strong> (a fast Rust engine that packs any static Astro/HTML output into a single <code>.oru</code> file).</p>
+        <p>And because openness mattered more than gatekeeping, the entire ecosystem adopted permissive <strong>Apache-2.0</strong> licensing so anyone can embed <code>.oru</code>, design custom themes, or build their own readers freely.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">Chapter 3</span>
+          <span class="pill">Zero-Friction Authoring: Messenger Wiki + Text-Maker</span>
+        </div>
+        <h3>Fast like a chat, rich like a custom Astro publication</h3>
+        <p>Most writers and thinkers do not want to configure Node.js, cloud buckets, or build pipelines just to keep a living archive. <strong>Oru Studio</strong> was born as a standalone desktop &amp; Android application that stores voice memos, photos, videos, and files locally inside each book.</p>
+        <p>To keep writing effortless, Studio introduced two modes: <strong>⚡ Instant</strong> for messenger-speed capture (with parent/child topic trees, replies, pins, and a backdated/scheduled Journal Calendar), and <strong>✨ Text-Maker</strong> for turning any note into rich MDX components (Callouts, Quizzes, Spoilers, Steps, Stat grids, and Wiki-links).</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">Chapter 4</span>
+          <span class="pill">Read-Only Subscriptions, QR &amp; Delta Sync</span>
+        </div>
+        <h3>Independent sites that update like Telegram channels</h3>
+        <p>Classic personal websites had an amazing superpower — complete creative freedom — but a painful reader experience: you had to remember URLs, revisit sites manually, and deal with slow connections or offline commutes.</p>
+        <p>Oru Studio bridged that gap with <strong>Content-Addressed Delta Sync</strong> (<code>oru-sync.json</code> + immutable <code>objects/</code>), Telegram-style <strong>Data &amp; Storage controls</strong> (per-media size caps, quotas, TTL auto-cleanup), local Wi-Fi QR sharing, and dual viewing modes: <strong>📰 Feed</strong> for clean chronological offline reading, and <strong>📖 Book</strong> for opening a website's authentic Astro design offline (demonstrated by <code>Varen-Astrocore</code> sites like <code>seyalcraft</code>).</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">Chapter 5</span>
+          <span class="pill">The Crucial Boundary: Calm Sanctuary, Never a Generic CMS</span>
+        </div>
+        <h3>Keeping the reader pure and the archive immortal</h3>
+        <p>Along the way, an important discipline crystallized: Oru Studio should <em>never</em> try to become a bloated CMS for every external theme on Earth. External sites keep their own tailored admin panels (such as <code>Varen-Astroid</code>), while Oru Studio excels as a read-only offline reader with native reader interactions (likes/comments with offline outbox) and a cache-immortal <strong>🔖 Saved</strong> archive that preserves your favorite articles, quotes, and memos forever.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">Chapter 6</span>
+          <span class="pill">Calm Decentralized Explore (Pull, Not Push · w₂ = 0)</span>
+        </div>
+        <h3>Solving independent-web discovery without algorithms that enslave you</h3>
+        <p>Early sketches imagined complex token networks and central supervisors to fix social media's broken discovery. Stepping back revealed a far calmer, simpler truth: you don't need crypto coins or central hubs to discover great independent writing.</p>
+        <p>Instead, Oru Studio introduced <strong>🧭 Explore</strong>: static community catalogs (<code>oru-catalog.json</code>), automatic <strong>Author Webrings</strong> (<code>recommends</code> in <code>oru-feed.json</code>), shareable <code>.oru-pack.json</code> / OPML shelves, instant global offline search, and 6 transparent on-device <strong>Lenses</strong> — including <code>✨ Quiet Gems</code> and <code>🎯 For You (Local)</code> with zero tracking and zero paid ranking (<code>w₂ = 0</code>).</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-emerald">Chapter 7 · Today</span>
+          <span class="pill">Static Site Hosting for Everyone — Even on Android With Zero PC</span>
+        </div>
+        <h3>From AI chat straight to your own offline website &amp; .oru book</h3>
+        <p>Finally, the last barrier for non-technical creators fell away. Anyone can now drop a compiled static website <code>.zip</code> — or even better, open <strong>📁 Build Site (Files / AI)</strong> right on their Android phone, paste an <code>index.html</code> and <code>style.css</code> written with an AI assistant, or upload individual files into a folder — and Oru Studio automatically rewrites asset paths, packs an offline <code>.oru</code> book, exports a portable <code>.zip</code>, and lets you share it via QR!</p>
+      </article>
+    </div>
+
+    <div class="callout callout-accent" style="margin-block-start:2rem;">
+      <strong>Ready to try it yourself?</strong> Jump into the <a href="./guides.html"><strong>Guides &amp; AI Recipes</strong></a> to create your first static site on Desktop or Android in under 3 minutes.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Oru Studio</strong> · Apache-2.0 Open Source</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="./index.html">Home</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./use-cases.html">Use Cases</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

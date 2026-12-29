@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guides &amp; AI Recipes — Oru Studio</title>
+  <meta name="description" content="Step-by-step guides: generate static website .zip archives with AI, build static sites on Android with zero PC or Astro, share voice notes to TTS apps, and publish open catalogs." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/logo.png" alt="Oru Studio logo" />
+        <span>Oru Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./story.html">The Story</a>
+        <a class="active" href="./guides.html">Guides &amp; AI Recipes</a>
+        <a href="./use-cases.html">Use Cases</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-sm" href="./fa/guides.html" lang="fa">🇮🇷 فارسی</a>
+        <button class="btn btn-sm" type="button" data-theme-toggle aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/seyalco/Oru-Studio/releases" target="_blank" rel="noopener noreferrer">⬇ Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:3rem 2rem;">
+    <div class="section-head">
+      <span class="pill pill-emerald">🛠 Hands-On Tutorials</span>
+      <h1>Guides &amp; AI Recipes</h1>
+      <p>Everything you need to host static websites, build sites on Android without a PC, share voice memos to TTS tools, and publish discoverable books.</p>
+    </div>
+
+    <!-- GUIDE 1: ANDROID ZERO-PC STATIC WEBSITE -->
+    <section id="android-no-pc" class="guide-block">
+      <span class="pill pill-emerald">📱 Zero PC · Zero Astro · Works on Android &amp; Desktop</span>
+      <h3 style="margin-block-start:0.5rem;">1. Build a Static Website Directly on Android (Using AI + Individual Files)</h3>
+      <p>You don't need a laptop, Node.js, Astro, or even a ZIP archiver to publish a real static website inside Oru Studio. Use Oru Studio's built-in <strong>📁 Build Site (Files / AI)</strong> folder manager:</p>
+      <ol class="steps-list">
+        <li>Open your favorite AI app on Android (Gemini, ChatGPT, Claude) and paste the prompt below to generate a self-contained <code>index.html</code> (or separate <code>index.html</code> + <code>style.css</code> + <code>app.js</code>).</li>
+        <li>Open <strong>Oru Studio → 📥 Offline Library → 📁 Build Site (Files / AI)</strong>.</li>
+        <li>Enter your site's <strong>Title</strong> and <strong>Language</strong> (English LTR or Persian RTL) and click <strong>📁 Create Site Folder &amp; Open File Manager</strong>.</li>
+        <li>Tap <strong>✨ Paste / New Text File</strong>, type <code>index.html</code> (or <code>style.css</code>, <code>about/index.html</code>), paste the AI code, and tap <strong>💾 Save &amp; Pack .oru</strong>.</li>
+        <li>Want photos, fonts, or PDFs too? Tap <strong>⬆️ Upload Files</strong> (optionally setting a subfolder prefix like <code>assets/</code>) and pick one or multiple files directly from Android storage.</li>
+        <li>Every save automatically builds a verified offline <code>.oru</code> book! Tap <strong>📖 Open in Book Viewer</strong>, <strong>⬇ Export .oru</strong>, <strong>⬇ Export .zip</strong> (ready for Netlify/Cloudflare/GitHub Pages), or <strong>📱 Share QR</strong> over Wi-Fi.</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>✨ Copy-Paste AI Prompt (Single-File or Multi-File Static Site for Android)</span>
+          <button class="btn btn-sm" type="button" data-copy-target="#prompt-android" data-copied-label="✓ Copied">📋 Copy Prompt</button>
+        </div>
+        <pre id="prompt-android">Create a clean, offline-first static website about [YOUR TOPIC] for Oru Studio.
+Requirements:
+- Output clean files: `index.html` and `style.css` (plus optional `app.js`).
+- Zero external CDN links (no Google Fonts CDN, no external JS libraries) so it works 100% offline.
+- Support both dark and warm light theme via `document.documentElement.setAttribute('data-theme', ...)` and listen for `window.addEventListener('message', e => { if (e.data?.type === 'oru:theme') ... })`.
+- Use relative links (`./style.css`, `./assets/...`) and clean responsive mobile-first CSS.
+- Include semantic `<title>`, `<meta name="description">`, and `<html lang="en" dir="ltr">` (or `lang="fa" dir="rtl"` for Persian).</pre>
+      </div>
+    </section>
+
+    <!-- GUIDE 2: AI TO .ZIP ARCHIVE -->
+    <section id="ai-zip" class="guide-block">
+      <span class="pill pill-accent">📦 AI → Static Website .zip Hosting</span>
+      <h3 style="margin-block-start:0.5rem;">2. Export Any Static Website as <code>.zip</code> (With AI or Astro/Vite/Hugo) &amp; Host in Oru Studio</h3>
+      <p>Already built a static site with Astro, Vite, Hugo, Next.js static export, or an AI coding assistant (Cursor, Antigravity, Claude Code, ChatGPT Code Interpreter)?</p>
+      <ol class="steps-list">
+        <li>Zip your compiled output folder (<code>dist/</code>, <code>out/</code>, or <code>public/</code>) — or ask your AI assistant to generate a downloadable <code>my-site.zip</code>.</li>
+        <li>Open <strong>Oru Studio → 📥 Offline Library → 📦 Upload .zip / .oru</strong> and drag-and-drop your <code>.zip</code> file.</li>
+        <li>Oru Studio automatically unwraps extra wrapper folders (like <code>dist/</code>), rewrites root-absolute HTML &amp; CSS URLs (<code>/assets/...</code>, <code>url("/fonts/...")</code>) to offline-safe relative paths, and converts it into a native <code>.oru</code> book!</li>
+        <li><strong>Prefer a live subscription link?</strong> Upload your <code>my-site.zip</code> to GitHub Releases, Cloudflare R2, Dropbox, or any HTTPS server and paste the <code>.zip</code> URL into <strong>🌐 Subscribe by Link</strong>. Oru Studio checks <code>ETag</code>/<code>Last-Modified</code> via lightweight <code>HEAD</code> requests and updates automatically when you publish a new build.</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>✨ Copy-Paste AI Prompt (Ask an AI Agent to Package a Site as .zip)</span>
+          <button class="btn btn-sm" type="button" data-copy-target="#prompt-zip" data-copied-label="✓ Copied">📋 Copy Prompt</button>
+        </div>
+        <pre id="prompt-zip">Build a complete static website for [YOUR PROJECT] and package the compiled static output into `site.zip`.
+Checklist before zipping:
+1. Ensure `index.html` is at the root (or inside a single top-level `dist/` folder).
+2. Bundle all CSS, JS, images, and local fonts inside the archive (avoid external CDN dependencies).
+3. Include accurate `<title>`, `<meta name="description">`, and `<html lang="..." dir="...">`.
+4. Verify there are no broken internal links and no server-side runtime required.
+Output the ready-to-upload `site.zip` file so I can drop it straight into Oru Studio.</pre>
+      </div>
+    </section>
+
+    <!-- GUIDE 3: RIGHT-CLICK MEDIA SHARE TO TTS / EXTERNAL APPS -->
+    <section id="media-tts" class="guide-block">
+      <span class="pill pill-accent">🎙️ Voice Memos &amp; Media → External Apps (TTS / STT / Whisper)</span>
+      <h3 style="margin-block-start:0.5rem;">3. Right-Click or Tap <code>📤</code> to Share Voice Memos to TTS &amp; External Apps</h3>
+      <p>Your media is never locked inside Oru Studio:</p>
+      <ol class="steps-list">
+        <li>In any <strong>Topic stream</strong>, <strong>Media &amp; Voice Vault</strong>, or <strong>Topic Inspector</strong>, <strong>right-click</strong> any voice memo, photo, video, or attachment — or tap the compact <strong><code>📤</code></strong> button right on the voice player.</li>
+        <li>Choose <strong>📤 Share to App (TTS / External)…</strong>:
+          <ul>
+            <li><strong>On Android:</strong> Opens the native Android Share Sheet (<code>Intent.ACTION_SEND</code>) directly so you can import the audio file into any TTS/STT/Whisper transcription app, Telegram, or Notes app with one tap.</li>
+            <li><strong>On Desktop:</strong> Uses Web Share when available, or opens your OS File Manager right on the file and copies its exact local path to your clipboard — plus direct options for <strong>📂 Open with Default App</strong>, <strong>📁 Show in File Manager</strong>, <strong>📋 Copy Local File Path</strong>, and <strong>⬇ Download File</strong>.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- GUIDE 4: DECENTRALIZED DISCOVERY, CATALOGS & WEBRING -->
+    <section id="catalogs" class="guide-block">
+      <span class="pill pill-emerald">🧭 Open Discovery · Zero Central Server</span>
+      <h3 style="margin-block-start:0.5rem;">4. Publish an Open Catalog (<code>oru-catalog.json</code>) or Author Webring</h3>
+      <p>Want readers to discover your book or share your favorite independent websites with friends?</p>
+      <ol class="steps-list">
+        <li><strong>Turn your own library into a Catalog:</strong> Open <strong>🧭 Explore → Catalogs &amp; Webring</strong> and click <strong>📤 Export Catalog JSON</strong> (or <strong>📤 Export OPML</strong>). Host that static <code>oru-catalog.json</code> on GitHub Pages or send it directly to friends!</li>
+        <li><strong>Add a Blogroll / Webring to your book:</strong> Open <strong>☁️ Publish → Release Transport &amp; Discovery Settings</strong>, add your <strong>Discovery Tags</strong> and <strong>Recommended Sites</strong> (<code>Title | https://url</code>), and publish. Oru Studio automatically embeds <code>recommends</code> into your <code>oru-feed.json</code> so subscribers see your recommendations in their Explore tab.</li>
+        <li><strong>Submit to any community catalog:</strong> Click <strong>📋 Copy Catalog Entry JSON</strong> in Publish Settings and submit it to any open catalog repository.</li>
+      </ol>
+
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>📄 Minimal Static oru-catalog.json Example</span>
+          <button class="btn btn-sm" type="button" data-copy-target="#sample-catalog" data-copied-label="✓ Copied">📋 Copy JSON</button>
+        </div>
+        <pre id="sample-catalog">{
+  "oru_catalog_version": "1.0",
+  "catalog_id": "my-indie-shelf",
+  "title": "Calm Tech &amp; Essays",
+  "icon": "🧭",
+  "updated_at": "2026-12-29T00:00:00Z",
+  "entries": [
+    {
+      "title": "Seyal Writes",
+      "url": "https://en.seyalcraft.net",
+      "kind": "oru",
+      "language": "en",
+      "dir": "ltr",
+      "tags": ["essays", "indieweb"],
+      "featured_note": "Native Level-2 Oru Astro site."
+    }
+  ]
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Oru Studio</strong> · Apache-2.0 Open Source</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="./index.html">Home</a>
+        <a href="./story.html">Story</a>
+        <a href="./use-cases.html">Use Cases</a>
+      </div>
+    </div>
+  </footer>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

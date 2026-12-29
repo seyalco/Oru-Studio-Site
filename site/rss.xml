@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Oru Studio — Official Guide, Story &amp; Recipes</title>
+    <link>https://seyalco.github.io/Oru-Studio-Site/</link>
+    <description>Learn Oru Studio: calm offline reading, messenger-style personal wiki, zero-PC Android static website builder, AI .zip workflows, and open decentralized discovery.</description>
+    <language>en</language>
+    <item>
+      <title>Welcome to Oru Studio: Independent Web Freedom + Messenger Calm</title>
+      <link>https://seyalco.github.io/Oru-Studio-Site/index.html</link>
+      <guid>oru-site-home</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Explore all capabilities of Oru Studio: Topic Wiki, Voice &amp; Media Vault with TTS sharing, Built-in .oru Viewer, Offline Subscriptions, Saved archive, Calm Explore Lenses, and Static Site Hosting.</description>
+    </item>
+    <item>
+      <title>The Story Behind Oru Studio: From Scattered Voice Memos to a Calm Web</title>
+      <link>https://seyalco.github.io/Oru-Studio-Site/story.html</link>
+      <guid>oru-site-story</guid>
+      <pubDate>Tue, 29 Dec 2026 11:00:00 GMT</pubDate>
+      <description>How a simple frustration with recording voice notes and escaping algorithmic social feeds evolved into the .oru format, Oru Studio, Varen-Astrocore, and static-catalog decentralized discovery.</description>
+    </item>
+    <item>
+      <title>Guides &amp; AI Recipes: Build Static Websites as .zip or Directly on Android (Zero PC)</title>
+      <link>https://seyalco.github.io/Oru-Studio-Site/guides.html</link>
+      <guid>oru-site-guides</guid>
+      <pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Copy-pasteable AI prompts to generate static website .zip archives, build sites from individual index.html/CSS files directly on Android with zero Astro/PC, share voice notes to TTS apps, and publish oru-catalog.json.</description>
+    </item>
+    <item>
+      <title>Real-World Use Cases &amp; Creative Workflows</title>
+      <link>https://seyalco.github.io/Oru-Studio-Site/use-cases.html</link>
+      <guid>oru-site-use-cases</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Personal voice diaries, interactive offline courses, calm daily RSS/Oru reading, curated reading shelves (.oru-pack.json / OPML), and local-first research wikis.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>داستان شکل‌گیری Oru Studio — از ویس‌های پراکنده تا یک وب آرام</title>
+  <meta name="description" content="روایت مرحله‌به‌مرحله شکل‌گیری Oru Studio: چطور نیاز شخصی به یک دفترچه ویس و فرار از قفس شبکه‌های اجتماعی به فرمت .oru، ویکی شخصی و اکسپلور غیرمتمرکز رسید." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="stylesheet" href="../assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="../assets/logo.png" alt="لوگوی Oru Studio" />
+        <span>Oru Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="./index.html">خانه</a>
+        <a class="active" href="./story.html">داستان شکل‌گیری</a>
+        <a href="./guides.html">آموزش و پرامپت‌های AI</a>
+        <a href="./use-cases.html">کاربردها</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-sm" href="../story.html" lang="en">🌐 EN</a>
+        <button class="btn btn-sm" type="button" data-theme-toggle aria-label="تغییر تم">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/seyalco/Oru-Studio/releases" target="_blank" rel="noopener noreferrer">⬇ دانلود</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-block:3rem 2rem;">
+    <div class="section-head">
+      <span class="pill pill-accent">📖 سیر داستانی پروژه</span>
+      <h1>Oru Studio چطور متولد شد و چرا این شکلی شد؟</h1>
+      <p>پشت هر قابلیت این نرم‌افزار یک اصطکاک واقعی در زندگی روزمره بوده است. این روایت واقعیِ تکامل یک ایده خام تا یک اکوسیستم باز و محلی‌اول است.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">فصل ۱</span>
+          <span class="pill">جرقه اول: ویس‌های پراکنده و قفس شبکه‌های اجتماعی</span>
+        </div>
+        <h3>«چرا برای ثبت یک ویس منظم باید بین ۴ اپلیکیشن سرگردان باشم؟»</h3>
+        <p>همه‌چیز از یک نیاز کاملاً واقعی شروع شد: می‌خواستی یک فکر یا تجربه را با ویس ثبت کنی، اما مجبور بودی در یک اپ جدا ضبط کنی، اسمش را عوض کنی، در پوشه‌ای ذخیره کنی و در نهایت باز هم فقط یک مشت فایل صوتیِ بی‌کپشن و بی‌ارتباط با نوشته‌هایت داشته باشی.</p>
+        <p>از طرف دیگر، پیام‌رسان‌هایی مثل تلگرام تجربه سریع و جذابی برای ثبت یادداشت در کانال شخصی داشتند، اما داده‌هایت در یک پلتفرم بسته گیر می‌افتادند؛ هنگام اکسپورت ساختارشان به هم می‌ریخت و امکان داشتن قالب‌های غنی وب را نداشتند.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">فصل ۲</span>
+          <span class="pill">فرمت باز: کتاب‌های تعاملی وب (.oru)</span>
+        </div>
+        <h3>جدا کردن «فرمت استاندارد» از «استودیوی نویسندگی»</h3>
+        <p>به‌جای ساختن یک اپ یادداشت‌برداری بسته دیگر، تصمیم گرفته شد معماری تمیز و لایه‌لایه باشد: <strong>Oru-Format</strong> به‌عنوان فرمت استاندارد و باز کتاب‌های آفلاین وب (مبتنی بر ZIP قطعی، استریم مستقیم صوت و ویدیو با HTTP 206 بدون اکسترکت و CSP سخت‌گیرانه آفلاین) و <strong>Oru-Maker-Core</strong> به‌عنوان موتور Rust برای بسته‌بندی هر سایت استاتیک یا Astro در یک تک‌فایل <code>.oru</code>.</p>
+        <p>برای اینکه هیچ محدودیتی در گسترش اکوسیستم نباشد، مجوز پروژه به <strong>Apache-2.0</strong> تغییر یافت تا هر کسی بتواند قالب، ابزار یا خواننده اختصاصی خودش را آزادانه بسازد.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">فصل ۳</span>
+          <span class="pill">نگارش کم‌اصطکاک: ویکی پیام‌رسان‌محور + Text-Maker</span>
+        </div>
+        <h3>سریع مثل چت، غنی مثل یک کتابچه Astro</h3>
+        <p>بیشتر نویسندگان و کاربران حوصله درگیر شدن با Node.js، کلودفلر R2 و تنظیمات سرور را ندارند. <strong>Oru Studio</strong> به‌عنوان یک اپلیکیشن مستقل متولد شد که مدیا (ویس، تصویر، ویدیو، فایل) را مستقیم درون خود کتاب نگه می‌دارد.</p>
+        <p>برای حفظ سرعت و عمق همزمان، دو حالت طراحی شد: <strong>⚡ Instant</strong> برای ثبت سریع پیام‌رسان‌وار (با ساختار درختی تاپیک مادر/فرزند و تقویم روزانه زمان‌بندی‌شده) و <strong>✨ Text-Maker</strong> برای تبدیل هر پیام به کامپوننت‌های جذاب MDX مثل Callout، Quiz، Spoiler، Steps و ویکی‌لینک‌ها.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">فصل ۴</span>
+          <span class="pill">لینک سابسکریپشن، سینک تفاضلی و کنترل حافظه تلگرامی</span>
+        </div>
+        <h3>وب‌سایت‌های مستقل با تجربه کاربری کانال‌های تلگرام</h3>
+        <p>وب‌سایت‌های مستقل آزادی بصری فوق‌العاده‌ای دارند، اما خواننده مجبور بود هربار دستی آدرس سایت را باز کند و در نبود اینترنت یا سرعت پایین اذیت می‌شد.</p>
+        <p>با تعریف <strong>سینک تفاضلی محتوامحور (CAS Delta Sync)</strong>، تنظیمات تلگرامی <strong>Data &amp; Storage</strong> (محدودیت حجم دانلود عکس/صوت/ویدیو و پاک‌سازی خودکار کش)، اشتراک‌گذاری با <strong>QR روی وای‌فای</strong> و دو حالت نمایش <strong>📰 Feed</strong> (جریان خواندن آفلاین یکدست) و <strong>📖 Book</strong> (قالب اصیل خود وب‌سایت — با نمونه زنده سایت‌های <code>Varen-Astrocore</code> مثل <code>seyalcraft</code>)، این شکاف پر شد.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">فصل ۵</span>
+          <span class="pill">مرز هوشمندانه: خواننده اصیل، نه CMS اجباری</span>
+        </div>
+        <h3>حفظ سادگی خواننده و جاودانگی آرشیو شخصی</h3>
+        <p>تجربه نشان داد Oru Studio نباید سعی کند پنل ادمین همه قالب‌های خارجی باشد؛ هر قالب اختصاصی پنل تخصصی خودش را دارد (مثل <code>Varen-Astroid</code>). در مقابل، Oru Studio در نقش خواننده آفلاین درخشید: همراه با لایک و کامنت با Outbox آفلاین، و بخش <strong>🔖 Saved</strong> که مقالات، نقل‌قول‌ها و یادداشت‌های محبوب شما را مستقل از کش برای همیشه حفظ می‌کند.</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-accent">فصل ۶</span>
+          <span class="pill">اکسپلور غیرمتمرکز آرام (مدل Pull · بدون توکن · w₂ = 0)</span>
+        </div>
+        <h3>حل معمای «کشف و جستجو» بدون برده‌داری الگوریتمی</h3>
+        <p>ایده‌های قدیمی‌تر به سمت شبکه‌های توکنی و سرورهای ناظر پیچیده می‌رفتند؛ اما با بازگشت به هدف اصلی — یعنی یک فضای آرامش‌بخش و عمیق — مسیر خیلی شفاف‌تر شد: به‌جای کوین و سرور مرکزی، <strong>کاتالوگ‌های استاتیک باز (<code>oru-catalog.json</code>)</strong>، <strong>حلقه توصیه نویسندگان (Webring)</strong>، بسته‌های قابل اشتراک <code>.oru-pack.json</code> / OPML، <strong>جستجوی سراسری آفلاین</strong> و ۶ <strong>لنز شفاف محلی</strong> (از جمله <code>✨ Quiet Gems</code> و <code>🎯 For You محلی</code> بدون ردیابی و بدون نقش پول در رتبه‌بندی).</p>
+      </article>
+
+      <article class="chapter">
+        <div class="chapter-meta">
+          <span class="pill pill-emerald">فصل ۷ · امروز</span>
+          <span class="pill">ساخت و میزبانی سایت استاتیک — حتی روی اندروید و بدون کامپیوتر</span>
+        </div>
+        <h3>از چت با هوش مصنوعی تا وب‌سایت و کتاب آفلاین <code>.oru</code> در چند ثانیه</h3>
+        <p>آخرین دیوار اصطکاک هم فرو ریخت: امروز هر کاربری می‌تواند خروجی <code>.zip</code> وب‌سایت استاتیک خودش را در Oru Studio آپلود کند یا لینک آن را بدهد — و از آن هم ساده‌تر، حتی روی <strong>گوشی اندروید</strong> بدون نیاز به کامپیوتر و بدون نصب آسترو، در بخش <strong>📁 Build Site (Files / AI)</strong> یک پوشه بسازد، فایل‌های <code>index.html</code> و CSS تولیدشده با AI را قرار دهد و خود Oru Studio همه‌چیز را به یک کتاب آفلاین <code>.oru</code> و <code>.zip</code> بسته‌بندی کند!</p>
+      </article>
+    </div>
+
+    <div class="callout callout-accent" style="margin-block-start:2rem;">
+      <strong>آماده تجربه عملی هستید؟</strong> وارد صفحه <a href="./guides.html"><strong>آموزش‌ها و پرامپت‌های AI</strong></a> شوید و در کمتر از ۳ دقیقه اولین سایت استاتیک خود را روی دسکتاپ یا اندروید بسازید.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Oru Studio</strong> · متن‌باز با مجوز Apache-2.0</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="./index.html">خانه</a>
+        <a href="./guides.html">آموزش‌ها</a>
+        <a href="./use-cases.html">کاربردها</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

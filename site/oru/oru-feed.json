@@ -1,0 +1,60 @@
+{
+  "oru_feed_version": "1.0",
+  "feed_id": "org.oru.studio-site",
+  "title": "Oru Studio — Docs, Story & Guides",
+  "description": "Official bilingual guide, origin story, AI static-site recipes, and zero-PC Android tutorials for Oru Studio.",
+  "authors": [
+    {
+      "name": "Oru Ecosystem",
+      "url": "https://github.com/seyalco/Oru-Studio"
+    }
+  ],
+  "language": "en",
+  "dir": "ltr",
+  "cover_url": "https://seyalco.github.io/Oru-Studio-Site/assets/logo.png",
+  "updated_at": "2026-12-29T16:32:45Z",
+  "tags": [
+    "oru",
+    "docs",
+    "guides",
+    "indieweb",
+    "static-sites",
+    "offline"
+  ],
+  "recommends": [
+    {
+      "title": "Seyalcraft (فارسی)",
+      "url": "https://fa.seyalcraft.net",
+      "description": "نوشته‌ها و مقالات عمیق با پشتیبانی کامل از نسخه آفلاین .oru",
+      "language": "fa",
+      "tags": [
+        "persian",
+        "essays",
+        "oru"
+      ]
+    },
+    {
+      "title": "Seyal Writes (English)",
+      "url": "https://en.seyalcraft.net",
+      "description": "Independent essays and threads published with full offline .oru editions.",
+      "language": "en",
+      "tags": [
+        "english",
+        "essays",
+        "indieweb"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "oru-studio-site-v2026-12-29",
+      "title": "Oru Studio — Official Guide & Story",
+      "edition": "v2026-12-29",
+      "published_at": "2026-12-29T16:32:45Z",
+      "changelog": "Bilingual EN/FA showcase, origin story, AI static-site recipes, Android zero-PC builder guide, and media sharing docs.",
+      "download_url": "https://seyalco.github.io/Oru-Studio-Site/oru/oru-studio-site.oru",
+      "size_bytes": 121629,
+      "sha256": "2dcc2db763a5ac807e30245df53f8b076129bc58148613c8184211fd50ee076f"
+    }
+  ]
+}
