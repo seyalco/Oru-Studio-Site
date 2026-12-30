@@ -12,7 +12,7 @@
   "language": "en",
   "dir": "ltr",
   "cover_url": "https://seyalco.github.io/Oru-Studio-Site/assets/logo.png",
-  "updated_at": "2026-12-29T16:32:45Z",
+  "updated_at": "2026-12-30T04:32:15Z",
   "tags": [
     "oru",
     "docs",
@@ -47,14 +47,14 @@
   ],
   "items": [
     {
-      "id": "oru-studio-site-v2026-12-29",
+      "id": "oru-studio-site-2026-12-30",
       "title": "Oru Studio — Official Guide & Story",
-      "edition": "v2026-12-29",
-      "published_at": "2026-12-29T16:32:45Z",
+      "edition": "2026-12-30",
+      "published_at": "2026-12-30T04:32:15Z",
       "changelog": "Bilingual EN/FA showcase, origin story, AI static-site recipes, Android zero-PC builder guide, and media sharing docs.",
       "download_url": "https://seyalco.github.io/Oru-Studio-Site/oru/oru-studio-site.oru",
-      "size_bytes": 121629,
-      "sha256": "2dcc2db763a5ac807e30245df53f8b076129bc58148613c8184211fd50ee076f"
+      "size_bytes": 1619272,
+      "sha256": "d2c6e3d81ab274108161e59b97ad5552712b6b76c080a2f5c270f49ee547e76b"
     }
   ]
 }

@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation Handbook — Oru Studio</title>
+  <meta name="description" content="Complete illustrated documentation handbook for Oru Studio: four ways to build .oru books, zero-PC Android static sites, voice diary &amp; TTS sharing, Explore, Saved archive, storage rules, and FAQ." />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="alternate" type="application/rss+xml" title="Oru Studio RSS" href="./rss.xml" />
+  <link rel="alternate" type="application/oru+json" title="Oru Offline Edition" href="./oru/oru-feed.json" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/logo.png" alt="Oru Studio logo" />
+        <span>Oru Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./docs.html">Docs</a>
+        <a href="./story.html">The Story</a>
+        <a href="./guides.html">Guides &amp; AI Recipes</a>
+        <a href="./use-cases.html">Use Cases</a>
+      </nav>
+      <div class="header-tools">
+        <a class="btn btn-sm" href="./fa/index.html" lang="fa">🇮🇷 فارسی</a>
+        <button class="btn btn-sm" type="button" data-theme-toggle aria-label="Toggle theme">☀️</button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/seyalco/Oru-Studio/releases" target="_blank" rel="noopener noreferrer">⬇ Download</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE TOC BAR -->
+  <div class="docs-mobile-bar">
+    <button id="docsMobileToggle" class="btn btn-sm" type="button" aria-expanded="false" aria-controls="docsSidebar">☰ Contents</button>
+    <span id="docsMobileCurrent" style="font-size:0.85rem;font-weight:650;color:var(--fg-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Welcome &amp; Quick Start</span>
+  </div>
+
+  <div class="docs-shell">
+    <!-- LEFT SIDEBAR TABLE OF CONTENTS -->
+    <aside id="docsSidebar" class="docs-sidebar" aria-label="Documentation Table of Contents">
+      <div class="docs-sidebar-head">
+        <span class="docs-sidebar-title">📚 Handbook (EN)</span>
+        <span class="pill pill-emerald" style="margin:0;padding:0.12rem 0.5rem;font-size:0.72rem;">v0.6</span>
+      </div>
+      <input id="docsSidebarSearch" class="docs-search" type="search" placeholder="Filter chapters &amp; topics..." aria-label="Filter handbook chapters" />
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-heading">Getting Started</div>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link active" href="#welcome" data-chapter-link="welcome">👋 Welcome &amp; Quick Start</a></li>
+          <li><a class="docs-nav-link" href="#concepts" data-chapter-link="concepts">📦 Core Concepts &amp; .oru Format</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-heading">How to Create a .oru</div>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="#create-notebook" data-chapter-link="create-notebook">💬 1. Write Inside Oru Studio</a></li>
+          <li><a class="docs-nav-link" href="#create-folder-site" data-chapter-link="create-folder-site">📱 2. Zero-PC Folder Site (AI)</a></li>
+          <li><a class="docs-nav-link" href="#create-from-zip" data-chapter-link="create-from-zip">🌐 3. Convert Any Site .zip</a></li>
+          <li><a class="docs-nav-link" href="#publish-and-share" data-chapter-link="publish-and-share">🚀 4. Publish, QR &amp; Delta Sync</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-heading">Workflows &amp; Use Cases</div>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="#voice-and-media" data-chapter-link="voice-and-media">🎙️ Voice Diary &amp; TTS Sharing</a></li>
+          <li><a class="docs-nav-link" href="#explore-and-saved" data-chapter-link="explore-and-saved">🧭 Explore, Subscriptions &amp; Saved</a></li>
+          <li><a class="docs-nav-link" href="#storage-and-settings" data-chapter-link="storage-and-settings">💾 Storage Quotas &amp; Proxy</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-heading">Reference &amp; Help</div>
+        <ul class="docs-nav-list">
+          <li><a class="docs-nav-link" href="#shortcuts" data-chapter-link="shortcuts">⌨️ Shortcuts &amp; Syntax</a></li>
+          <li><a class="docs-nav-link" href="#faq" data-chapter-link="faq">❓ Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+
+      <div id="docsSidebarEmpty" class="docs-nav-empty" hidden>No matching chapters found.</div>
+    </aside>
+
+    <!-- RIGHT READING PANE -->
+    <main id="docsMain" class="docs-main">
+
+      <!-- ===============================================================
+           CHAPTER 1: WELCOME & QUICK START
+           =============================================================== -->
+      <article id="welcome" class="doc-chapter active" data-chapter="welcome">
+        <div class="doc-kicker">Getting Started · Chapter 1</div>
+        <h1>Welcome to Oru Studio</h1>
+        <p class="doc-lead">
+          Oru Studio is a calm, local-first desktop &amp; Android studio for building, organizing, reading, and syncing interactive offline <code>.oru</code> books, personal voice/topic notebooks, and static websites — with zero cloud lock-in and zero algorithmic feeds.
+        </p>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>Oru Studio 0.6 — Main 3-Pane Workspace (Click image to zoom)</span>
+          </div>
+          <img src="./assets/screenshots/01-workspace.png" alt="Oru Studio main 3-pane workspace showing navigation rail, topic directory, and messenger-style timeline" loading="eager" />
+          <figcaption>The 3-pane workspace: far-left Navigation Rail (💬 📅 🗂️ 📖 🧭 📥 🔖 ☁️ ⚙️), middle Topic Directory with Folders &amp; Tree/Flat hierarchy, and right Timeline + Composer.</figcaption>
+        </figure>
+
+        <h2>Install in 60 Seconds</h2>
+        <ol class="doc-steps">
+          <li><strong>Download your platform package</strong> from <a href="https://github.com/seyalco/Oru-Studio/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>: <code>.deb</code> / <code>.rpm</code> / portable tarball on Linux, <code>.app</code> on macOS, installer on Windows, or the standalone <code>.apk</code> on Android.</li>
+          <li><strong>Launch Oru Studio</strong> from your Application Menu (or Android launcher). On Desktop, it opens in its own standalone native window — no browser tab clutter and no terminal commands required.</li>
+          <li><strong>Find your workspace folder:</strong> All your personal editable books live as plain, hackable folders inside <code>~/OruBooks/</code> by default. Nothing is trapped in a proprietary cloud database.</li>
+        </ol>
+
+        <h2>Anatomy of the Interface</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Rail Icon</th><th>Section</th><th>What You Do Here</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>💬</strong></td><td><strong>Topics &amp; Streams</strong></td><td>Write daily notes, record captioned voice memos, attach photos, nest sub-topics, and upgrade notes with MDX in <strong>✨ Text-Maker</strong>.</td></tr>
+              <tr><td><strong>📅</strong></td><td><strong>Daily Journal</strong></td><td>Browse activity across every topic by calendar day, backdate notes into history, or schedule future notes into the Upcoming Queue.</td></tr>
+              <tr><td><strong>🗂️</strong></td><td><strong>Media &amp; Voice Vault</strong></td><td>Browse every voice recording, photo, video, and file stored offline inside the active book, and share directly to external apps.</td></tr>
+              <tr><td><strong>📖</strong></td><td><strong>Book Viewer &amp; Feed</strong></td><td>Read compiled <code>.oru</code> books offline inside Studio, or toggle <strong>📰 Feed</strong> ↔ <strong>📖 Book</strong> on subscribed websites.</td></tr>
+              <tr><td><strong>🧭</strong></td><td><strong>Explore</strong></td><td>Calm unified stream across followed sites with 6 transparent local lenses, Global Offline Search, Open Catalogs, and Author Webrings.</td></tr>
+              <tr><td><strong>📥</strong></td><td><strong>Offline Library</strong></td><td>Subscribe to websites/feeds, upload compiled <code>.zip</code> / <code>.oru</code> sites, or build a static website from scratch with <strong>📁 Build Site</strong>.</td></tr>
+              <tr><td><strong>🔖</strong></td><td><strong>Saved Archive</strong></td><td>Personal cache-immortal bookmarks, quotes, and clippings that survive cache resets and unsubscribing.</td></tr>
+              <tr><td><strong>☁️</strong></td><td><strong>Publish &amp; Sync</strong></td><td>Export Read-Only <code>.oru</code> releases with SHA-256 delta trees, Local Wi-Fi QR sharing, or Mobile LAN companion access.</td></tr>
+              <tr><td><strong>⚙️</strong></td><td><strong>Settings</strong></td><td>Configure offline cache quotas, media size caps, auto-cleanup TTL, sync cadence, and HTTP/SOCKS5 proxy routing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="doc-pager">
+          <span></span>
+          <a class="doc-pager-btn next" href="#concepts" data-chapter-link="concepts">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">📦 Core Concepts &amp; .oru Format</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 2: CORE CONCEPTS & .ORU FORMAT
+           =============================================================== -->
+      <article id="concepts" class="doc-chapter" data-chapter="concepts">
+        <div class="doc-kicker">Getting Started · Chapter 2</div>
+        <h1>Core Concepts &amp; How <code>.oru</code> Works</h1>
+        <p class="doc-lead">
+          Understanding three simple concepts unlocks everything in Oru Studio: the <code>.oru</code> archive format, the difference between your private editable source and Read-Only releases, and the four ways to create a book.
+        </p>
+
+        <h2>What Is an <code>.oru</code> File?</h2>
+        <p>
+          An <code>.oru</code> file is an open, deterministic ZIP-based archive (<code>.oru</code> v1) containing a small <code>manifest.json</code> plus a complete self-contained static website under <code>site/</code> (HTML, CSS, JS, fonts, images, voice memos, videos).
+        </p>
+        <ul>
+          <li><strong>Zero-Extract Streaming:</strong> Media files (<code>.opus</code>, <code>.mp3</code>, <code>.wav</code>, <code>.mp4</code>, <code>.png</code>, <code>.webp</code>) are stored uncompressed (<code>STORE</code> mode) so Oru Studio streams them instantly via HTTP <code>206 Range</code> without unpacking a 1 GB archive to disk.</li>
+          <li><strong>Strict Offline CSP:</strong> Every <code>.oru</code> book runs inside a strict Content Security Policy sandbox — no hidden trackers, no broken CDN fonts, and network origins are only permitted if explicitly declared in <code>manifest.permissions.network</code>.</li>
+          <li><strong>Forever Readable:</strong> Because the contents are standard web files inside a standard ZIP container, your archive stays readable decades from now — even without Oru Studio.</li>
+        </ul>
+
+        <h2>Editable Source Vault vs. Offline Subscription vs. Folder Site</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Badge</th><th>Type</th><th>Who Can Edit?</th><th>Where It Lives</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>✍️ Astro</strong></td><td><strong>Author Book Vault</strong></td><td>Only you (full topic composer, Text-Maker, Astro source)</td><td><code>~/OruBooks/&lt;book-slug&gt;/</code></td></tr>
+              <tr><td><strong>☁️ Subscription</strong></td><td><strong>Followed Site / Book</strong></td><td>Read-Only offline copy; receives automatic or manual updates</td><td><code>~/OruBooks/.oru-received/</code></td></tr>
+              <tr><td><strong>📦 Hosted Site</strong></td><td><strong>Uploaded <code>.zip</code> or Folder Site</strong></td><td>Editable file-by-file if created with <strong>📁 Build Site</strong>; replaceable if uploaded as <code>.zip</code></td><td><code>~/OruBooks/.oru-received/static-sites/</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-accent">
+          <strong>Why does Oru keep your Astro source private by default?</strong><br />
+          When you publish or share a book via QR or a web link, subscribers receive only the compiled Read-Only <code>.oru</code> edition + delta blobs — never your raw editable workspace. That prevents edit conflicts and keeps your source of truth safely on your own device (unless you explicitly tick <em>"Also include editable Astro source"</em> when moving a book to your own second device).
+        </div>
+
+        <h2>Which Creation Path Should I Choose?</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Goal</th><th>Best Method</th><th>Needs PC / Astro?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Personal diary, voice notebook, study wiki, or course</td><td><a href="#create-notebook" data-chapter-link="create-notebook"><strong>Method 1: Write Inside Oru Studio</strong></a></td><td>No (works standalone)</td></tr>
+              <tr><td>Custom HTML/CSS/JS site written by you or an AI on your phone</td><td><a href="#create-folder-site" data-chapter-link="create-folder-site"><strong>Method 2: Zero-PC Folder Site Builder</strong></a></td><td>No (100% phone-friendly)</td></tr>
+              <tr><td>Existing Astro, Hugo, Eleventy, MkDocs, or AI-zipped site</td><td><a href="#create-from-zip" data-chapter-link="create-from-zip"><strong>Method 3: Upload Static Site <code>.zip</code></strong></a></td><td>Only if you already use one</td></tr>
+              <tr><td>Automated CI/CD publishing with SHA-256 delta updates</td><td><a href="#publish-and-share" data-chapter-link="publish-and-share"><strong>Method 4: Release Center / <code>oru-maker-core</code> CLI</strong></a></td><td>Optional</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#welcome" data-chapter-link="welcome">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">👋 Welcome &amp; Quick Start</span>
+          </a>
+          <a class="doc-pager-btn next" href="#create-notebook" data-chapter-link="create-notebook">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">💬 1. Write Inside Oru Studio</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 3: METHOD 1 — WRITE INSIDE ORU STUDIO
+           =============================================================== -->
+      <article id="create-notebook" class="doc-chapter" data-chapter="create-notebook">
+        <div class="doc-kicker">How to Create a .oru · Method 1</div>
+        <h1>Method 1: Write Inside Oru Studio (Topics, Text-Maker &amp; Journal)</h1>
+        <p class="doc-lead">
+          The fastest zero-friction way to build a rich <code>.oru</code> book. Write chronologically like a messenger in <strong>⚡ Instant Mode</strong>, then style key notes with interactive MDX blocks in <strong>✨ Text-Maker Mode</strong>.
+        </p>
+
+        <h2>Step-by-Step: From Blank Vault to Interactive Book</h2>
+        <ol class="doc-steps">
+          <li><strong>Create a Book Vault:</strong> Click the Oru logo at the top-left of the navigation rail to open the <em>Book Switcher</em>, then click <strong>+ New Book</strong>. Give it a title, author name, and default language (<code>en</code> LTR or <code>fa</code> RTL).</li>
+          <li><strong>Create Topics &amp; Sub-Topics:</strong> Click the <strong>+</strong> button beside your book title (or press <kbd>Ctrl</kbd>+<kbd>N</kbd>) to create a Topic with an emoji icon, folder tab, and `#tags`. To nest a child topic inside a parent topic, open the parent and click <strong>↳ Sub</strong> in the header. Switch the sidebar between <strong>🌳 Tree</strong> (drill-down like Telegram topic groups) and <strong>☰ Flat</strong> (all topics sorted by activity) anytime.</li>
+          <li><strong>Capture Fast in ⚡ Instant Mode:</strong> Type a note and press <kbd>Enter</kbd>, click the 🎙️ microphone to record a voice memo with a caption, attach images/files, or type <code>[[</code> to autocomplete internal wiki-links to other topics.</li>
+          <li><strong>Upgrade Notes in ✨ Text-Maker Mode:</strong> Click <strong>✨ Text-Maker</strong> in the top header and click any message in the stream. Use the component toolbar to insert Callouts, Quizzes, Quotes, Stats, Progress bars, Tabs, Checklists, Spoilers, Accordions, and Code Blocks — with an instant live preview on the right.</li>
+          <li><strong>Preview &amp; Pack Your <code>.oru</code>:</strong> Click the <strong>📖</strong> icon in the topic header (or in the left rail) to compile and open your live interactive <code>.oru</code> book immediately — zero Node.js required.</li>
+        </ol>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>✨ Text-Maker Mode — Visual MDX Components &amp; Live Preview</span>
+          </div>
+          <img src="./assets/screenshots/02-text-maker.png" alt="Oru Studio Text-Maker mode showing component buttons, MDX source editor, and live interactive preview" loading="lazy" />
+          <figcaption>Switch to <strong>✨ Text-Maker</strong> to turn any message into an interactive MDX card (Callout, Quiz, Timeline, Tabs, Spoiler, Checklist) with side-by-side Live Preview.</figcaption>
+        </figure>
+
+        <h2>Backdating &amp; Scheduling Future Notes (📅 Daily Journal)</h2>
+        <p>
+          Need to log a memory from last Tuesday, or queue a reminder/draft for next Friday? Click the <strong>🕒 clock icon</strong> in the composer bar before sending (or click <em>Reschedule</em> on any message) to choose any past or future date and time:
+        </p>
+        <ul>
+          <li><strong>Past dates</strong> slot smoothly into your topic history and calendar day.</li>
+          <li><strong>Future dates</strong> stay in the dashed <strong>⏳ Upcoming Scheduled</strong> section (and are excluded from published releases by default unless you tick <em>Include future scheduled notes</em>).</li>
+          <li>Open <strong>📅 Daily Journal</strong> in the left rail to see every note across all topics on a monthly heatmap calendar, plus the <strong>⏳ Upcoming Queue</strong> tab.</li>
+        </ul>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>📅 Daily Journal &amp; Activity Calendar + Upcoming Queue</span>
+          </div>
+          <img src="./assets/screenshots/03-journal.png" alt="Oru Studio Daily Journal showing monthly calendar heatmap and chronological notes with upcoming scheduled items" loading="lazy" />
+          <figcaption>The Daily Journal aggregates notes and voice memos across every topic by day, and tracks future scheduled notes in the Upcoming Queue.</figcaption>
+        </figure>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#concepts" data-chapter-link="concepts">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">📦 Core Concepts &amp; .oru Format</span>
+          </a>
+          <a class="doc-pager-btn next" href="#create-folder-site" data-chapter-link="create-folder-site">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">📱 2. Zero-PC Folder Site (AI)</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 4: METHOD 2 — ZERO-PC FOLDER SITE BUILDER (ANDROID & AI)
+           =============================================================== -->
+      <article id="create-folder-site" class="doc-chapter" data-chapter="create-folder-site">
+        <div class="doc-kicker">How to Create a .oru · Method 2</div>
+        <h1>Method 2: Build a Static Website with Zero PC &amp; Zero Astro</h1>
+        <p class="doc-lead">
+          You don't need a laptop, Node.js, Astro, or even a ZIP utility to create a bespoke static website and package it as an <code>.oru</code> book. Create a site folder right inside Oru Studio (even on Android), drop in individual files or paste AI-generated HTML/CSS/JS, and Oru Studio packs it automatically on every save.
+        </p>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>📁 Build Site (Files / AI) — In-App File Manager &amp; Auto .oru Packer</span>
+          </div>
+          <img src="./assets/screenshots/04-folder-builder.png" alt="Oru Studio folder static site builder modal showing file upload, inline HTML editor, Save and Pack .oru, and Export buttons" loading="lazy" />
+          <figcaption>The Folder Site File Manager lets you upload multiple HTML/CSS/JS/image files or paste AI code directly, auto-packing into <code>.oru</code> on every save.</figcaption>
+        </figure>
+
+        <h2>Step-by-Step (Works Identically on Android &amp; Desktop)</h2>
+        <ol class="doc-steps">
+          <li>Open <strong>📥 Offline Library</strong> in the left rail and click the third tab: <strong>📁 Build Site (Files / AI)</strong>.</li>
+          <li>Enter your site <strong>Title</strong> (e.g., <em>Pocket Recipe Book</em>), optional Author, and Direction (<code>LTR</code> or <code>RTL</code>), then click <strong>Create Site Folder</strong>. A starter <code>index.html</code> is created and packed immediately.</li>
+          <li>Click <strong>📁 Edit Files</strong> on the new site card to open the File Manager modal (pictured above).</li>
+          <li>Add your files in either of two ways:
+            <ul>
+              <li><strong>Upload Files:</strong> Optionally type a subfolder prefix like <code>assets/</code> or <code>css/</code>, then select one or multiple local files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, PNG/SVG/audio).</li>
+              <li><strong>Paste / New Text File (AI Workflow):</strong> Ask any AI assistant on your phone to write a self-contained <code>index.html</code> and <code>style.css</code>, tap <strong>✨ Paste / New Text File</strong>, type <code>index.html</code>, paste the code, and tap <strong>💾 Save &amp; Pack .oru</strong>.</li>
+            </ul>
+          </li>
+          <li>Click <strong>📖 Open in Book Viewer</strong> to browse your live offline site immediately, <strong>⬇ Export .oru</strong> / <strong>⬇ Export .zip</strong> to save a portable copy, or <strong>📱 Share QR</strong> to send it to another device over Wi-Fi.</li>
+        </ol>
+
+        <h2>Ready-to-Copy AI Prompt for Mobile Creators</h2>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>Prompt · Paste into ChatGPT / Gemini / Claude on your phone</span>
+            <button class="btn btn-sm" type="button" data-copy-target="#docPromptMobile">📋 Copy Prompt</button>
+          </div>
+          <pre id="docPromptMobile">Create a clean, responsive static website about [MY TOPIC] using only plain HTML, CSS, and optional vanilla JavaScript.
+Rules so it works 100% offline inside Oru Studio:
+1. Give me two separate files: index.html and style.css.
+2. Use ONLY relative paths (./style.css). No external CDN links, no Google Fonts, no external JS libraries.
+3. Support dark mode and light mode nicely using CSS variables, and listen for window.addEventListener('message', e =&gt; { if (e.data?.type === 'oru:theme') ... }).
+4. Keep typography clean and mobile-friendly with readable spacing.</pre>
+        </div>
+
+        <div class="callout">
+          <strong>Want more AI prompts?</strong> See <a href="./guides.html">Guides &amp; AI Recipes</a> for multi-page Astro/Hugo ZIP prompts and bilingual RTL templates.
+        </div>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#create-notebook" data-chapter-link="create-notebook">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">💬 1. Write Inside Oru Studio</span>
+          </a>
+          <a class="doc-pager-btn next" href="#create-from-zip" data-chapter-link="create-from-zip">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">🌐 3. Convert Any Site .zip</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 5: METHOD 3 — CONVERT ANY STATIC SITE .ZIP
+           =============================================================== -->
+      <article id="create-from-zip" class="doc-chapter" data-chapter="create-from-zip">
+        <div class="doc-kicker">How to Create a .oru · Method 3</div>
+        <h1>Method 3: Convert Any Static Website <code>.zip</code> into an <code>.oru</code> Book</h1>
+        <p class="doc-lead">
+          Already have a static website built with Astro, Hugo, Eleventy, MkDocs, Jekyll, Vite, or exported by an AI coding agent? Zip its build folder and drop it straight into Oru Studio — or subscribe to a remote <code>.zip</code> URL so readers receive updates automatically.
+        </p>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>📥 Offline Library &amp; Static Site Host — Subscribe, Upload .zip/.oru, or Build Site</span>
+          </div>
+          <img src="./assets/screenshots/05-subscriptions.png" alt="Oru Studio Offline Library showing Subscribe by Link, Upload .zip/.oru, and Build Site tabs alongside rich library cards" loading="lazy" />
+          <figcaption>All three ingestion paths live together in <strong>📥 Offline Library</strong>: remote subscriptions (Oru, RSS, or remote <code>.zip</code>), local <code>.zip</code>/<code>.oru</code> upload, and folder-based site authoring.</figcaption>
+        </figure>
+
+        <h2>Option A: Upload a Local <code>.zip</code> (or <code>.oru</code>) File</h2>
+        <ol class="doc-steps">
+          <li><strong>Zip your compiled static site output</strong> (e.g., Astro's <code>dist/</code>, Hugo's <code>public/</code>, or MkDocs' <code>site/</code>) so <code>index.html</code> is at the root (or inside one single top-level folder — Oru Studio automatically unwraps single wrapper folders!).</li>
+          <li>Open <strong>📥 Offline Library</strong> → click <strong>📦 Upload .zip / .oru</strong>.</li>
+          <li>Choose your <code>.zip</code> file, optionally customize the display title, and click <strong>Import</strong>.</li>
+          <li><strong>Automatic Path Rewriting:</strong> Oru Studio's <code>oru-maker-core</code> engine automatically rewrites root-absolute URLs (<code>href="/about"</code>, <code>src="/assets/logo.png"</code>, CSS <code>url(/fonts/...)</code>) into safe relative paths so your site renders cleanly offline with zero broken assets.</li>
+          <li><strong>Updating Later:</strong> Click <strong>↻ Replace .zip / .oru</strong> on the site card to upgrade it in place while keeping its library identity and settings.</li>
+        </ol>
+
+        <h2>Option B: Subscribe to a Remote <code>.zip</code> URL</h2>
+        <p>
+          Host your <code>my-site.zip</code> on GitHub Releases, Cloudflare Pages, Dropbox, Google Drive, or any static host, then paste its URL into <strong>🌐 Subscribe by Link</strong>. Oru Studio checks <code>ETag</code> / <code>Last-Modified</code> / <code>Content-Length</code> headers so subscribers only download when a new build is actually uploaded.
+        </p>
+
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>Terminal · One-line ZIP command for Astro / Hugo / MkDocs</span>
+            <button class="btn btn-sm" type="button" data-copy-target="#docZipCmd">📋 Copy</button>
+          </div>
+          <pre id="docZipCmd"># Example: package an Astro dist/ folder cleanly into my-site.zip
+cd dist &amp;&amp; zip -r ../my-site.zip . -x "*.DS_Store"</pre>
+        </div>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#create-folder-site" data-chapter-link="create-folder-site">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">📱 2. Zero-PC Folder Site (AI)</span>
+          </a>
+          <a class="doc-pager-btn next" href="#publish-and-share" data-chapter-link="publish-and-share">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">🚀 4. Publish, QR &amp; Delta Sync</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 6: METHOD 4 — PUBLISH, QR SHARE, DELTA SYNC & VIEWER
+           =============================================================== -->
+      <article id="publish-and-share" class="doc-chapter" data-chapter="publish-and-share">
+        <div class="doc-kicker">How to Create a .oru · Method 4</div>
+        <h1>Method 4: Publish, QR Share, Delta Sync &amp; Built-In Viewer</h1>
+        <p class="doc-lead">
+          Once your book is ready, preview it in the built-in Book Viewer and publish Read-Only releases over Local Wi-Fi (instant QR scan) or any static cloud/Git host with SHA-256 incremental delta sync.
+        </p>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>📖 Built-In .oru Book Viewer — Instant Offline Reading Inside Studio</span>
+          </div>
+          <img src="./assets/screenshots/07-viewer.png" alt="Oru Studio built-in Book Viewer rendering the compiled Personal Field Guide offline book" loading="lazy" />
+          <figcaption>Click <strong>📖</strong> anytime to preview your compiled <code>.oru</code> archive right inside Studio — with locale switching, topic search, and one-click <strong>🔖 Save page</strong>.</figcaption>
+        </figure>
+
+        <h2>Publishing Read-Only Releases &amp; Delta Sync (☁️)</h2>
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>☁️ Author Release Center — Instant Export, Delta Sync &amp; LAN Link</span>
+          </div>
+          <img src="./assets/screenshots/06-publish.png" alt="Oru Studio Author Release Center showing build mode, Publish New Release, LAN Read-Only link, and delta sync transport settings" loading="lazy" />
+          <figcaption>Publish new Read-Only editions in one click. Oru Studio generates <code>oru-feed.json</code>, <code>oru-sync.json</code>, and content-addressed <code>objects/</code> so subscribers never re-download unchanged media.</figcaption>
+        </figure>
+
+        <ol class="doc-steps">
+          <li><strong>Click 🚀 Release</strong> (top-right of any topic) or open <strong>☁️ Publish</strong> in the left rail.</li>
+          <li>Choose <strong>Instant Zero-Node Book Renderer</strong> (fast, built-in, zero dependencies) or <strong>Custom Astro Build</strong> (if you customized the book's Astro project).</li>
+          <li>Optionally enter a short changelog note and click <strong>🚀 Publish New Release</strong>. Oru Studio builds the verified <code>.oru</code> archive plus its SHA-256 delta tree (<code>oru-sync.json</code> + <code>objects/&lt;ab&gt;/&lt;sha256&gt;</code>).</li>
+          <li><strong>Share Instantly Over Local Wi-Fi (QR):</strong> Click the top-left Book Logo → <strong>📱 Share QR</strong> (or click <strong>📡 Enable LAN Read-Only Link</strong>). Scan the QR code on Android or another laptop on the same Wi-Fi to subscribe immediately — no server or internet needed.</li>
+          <li><strong>Publish to the Internet:</strong> Set your <em>Public Subscription Base URL</em> and configure a sync transport (Local folder / Syncthing, <code>rclone</code> to Dropbox / Google Drive / R2 / S3 / Nextcloud, or GitHub Pages). Subscribers click <strong>Update</strong> (or let Auto-Update run) and download only the changed bytes.</li>
+        </ol>
+
+        <h2>Advanced: Packing From the Command Line (<code>oru-maker-core</code>)</h2>
+        <p>
+          Want to automate <code>.oru</code> builds in CI/CD (GitHub Actions, GitLab CI) for a custom Astro site? Use the companion <a href="https://github.com/seyalco/Oru-Maker-Core" target="_blank" rel="noopener noreferrer"><code>oru-maker-core</code></a> CLI:
+        </p>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>CLI · Deterministic .oru + Delta Sync Build</span>
+            <button class="btn btn-sm" type="button" data-copy-target="#docCliPack">📋 Copy</button>
+          </div>
+          <pre id="docCliPack">oru-maker pack ./dist --manifest ./oru.manifest.json --out ./out/my-book.oru
+oru-maker sync-export ./out/my-book.oru --out-dir ./out/sync
+oru-maker feed-update --feed ./out/oru-feed.json --oru ./out/my-book.oru --base-url https://example.org/book</pre>
+        </div>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#create-from-zip" data-chapter-link="create-from-zip">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">🌐 3. Convert Any Site .zip</span>
+          </a>
+          <a class="doc-pager-btn next" href="#voice-and-media" data-chapter-link="voice-and-media">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">🎙️ Voice Diary &amp; TTS Sharing</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 7: VOICE DIARY, MEDIA VAULT & TTS SHARING
+           =============================================================== -->
+      <article id="voice-and-media" class="doc-chapter" data-chapter="voice-and-media">
+        <div class="doc-kicker">Workflows &amp; Use Cases · Chapter 7</div>
+        <h1>Voice Diary, Media Vault &amp; Sharing to TTS / Whisper</h1>
+        <p class="doc-lead">
+          Record thoughts on a walk, pair every voice memo with a searchable caption inside the right topic, inspect all local assets in the Media Vault, and send any audio clip straight to an external Whisper, TTS, or transcription app in one tap.
+        </p>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>🗂️ Media &amp; Voice Vault — Filter by Type &amp; One-Tap 📤 External Share</span>
+          </div>
+          <img src="./assets/screenshots/08-media-vault.png" alt="Oru Studio Media and Voice Vault showing diagram preview, audio player, filter chips, and Share buttons" loading="lazy" />
+          <figcaption>Every voice memo, photo, video, and attachment lives locally inside your book's <code>public/media/</code> directory and can be shared externally with <strong>📤</strong> or right-click.</figcaption>
+        </figure>
+
+        <h2>Recording Captioned Voice Notes</h2>
+        <ol class="doc-steps">
+          <li>Open any Topic in <strong>💬 Topics &amp; Streams</strong> and click the <strong>🎙️ microphone button</strong> in the bottom composer bar.</li>
+          <li>Speak your note while watching the live waveform bar, then stop recording.</li>
+          <li>Type a short searchable caption (for example, <em>"Chapter 2 outline — voice reflection"</em>) and press <strong>Send</strong>. The audio file is saved directly into your book's local media vault and bundled into your <code>.oru</code> archive.</li>
+        </ol>
+
+        <h2>Sharing Voice Memos &amp; Files to External Apps (Whisper / TTS / Editors)</h2>
+        <p>You can share any voice memo, photo, video, or attachment from three places: directly inside a <strong>Topic Stream</strong>, inside the <strong>Topic Inspector (ⓘ)</strong>, or in the <strong>🗂️ Media Vault</strong>:</p>
+        <ul>
+          <li><strong>One-tap button:</strong> Click or tap the <strong>📤</strong> icon on any voice player or Media Vault card.</li>
+          <li><strong>Right-click context menu:</strong> Right-click any media card or message attachment and select <strong>📤 Share to App / TTS…</strong>, <strong>📂 Reveal File in Folder</strong>, or <strong>⬇ Download</strong>.</li>
+          <li><strong>On Android:</strong> Oru Studio opens Android's native <strong>Share Sheet</strong> (<code>Intent.ACTION_SEND</code> via a secure read-only <code>ContentProvider</code>) so you can send a voice memo straight to Whisper, a TTS/STT app, Telegram, or an audio editor with zero manual file hunting.</li>
+          <li><strong>On Desktop (Linux / macOS / Windows):</strong> Oru Studio reveals the exact local file in your OS file manager and copies its full path to your clipboard so you can drop it into Whisper, Audacity, or any desktop tool immediately.</li>
+        </ul>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#publish-and-share" data-chapter-link="publish-and-share">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">🚀 4. Publish, QR &amp; Delta Sync</span>
+          </a>
+          <a class="doc-pager-btn next" href="#explore-and-saved" data-chapter-link="explore-and-saved">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">🧭 Explore, Subscriptions &amp; Saved</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 8: CALM READING, EXPLORE & SAVED ARCHIVE
+           =============================================================== -->
+      <article id="explore-and-saved" class="doc-chapter" data-chapter="explore-and-saved">
+        <div class="doc-kicker">Workflows &amp; Use Cases · Chapter 8</div>
+        <h1>Calm Reading, Subscriptions, Explore &amp; Saved Archive</h1>
+        <p class="doc-lead">
+          Follow independent websites without checking browser tabs or surrendering your attention to algorithmic social networks. Read offline, discover new authors through open static catalogs, and keep favorite posts forever in Saved.
+        </p>
+
+        <h2>🧭 Explore &amp; Calm Stream (Zero Outrage, 100% Local)</h2>
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>🧭 Explore &amp; Calm Stream — 6 Transparent Local Lenses, Open Catalogs &amp; Global Search</span>
+          </div>
+          <img src="./assets/screenshots/09-explore.png" alt="Oru Studio Explore view showing Calm Web badge, Unified Stream, 6 local lenses, and followed items" loading="lazy" />
+          <figcaption>Explore aggregates all your followed sites locally with transparent Lenses (<em>Chronological</em>, <em>Deep Reads</em>, <em>Short Notes</em>, <em>Media</em>, <em>Quiet Gems</em>, <em>For You Local</em>) — zero server tracking.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>📰 Feed vs. 📖 Book Mode:</strong> Any website with RSS/Atom opens cleanly in the distraction-free offline <strong>📰 Feed</strong> reader (with font-size controls and private notes). Level-2 Oru-compatible sites (like <code>en.seyalcraft.net</code>, <code>fa.seyalcraft.net</code>, or this very website!) also let you switch to <strong>📖 Book</strong> to browse their full authentic offline design.</li>
+          <li><strong>🧭 Catalogs &amp; Webrings:</strong> Paste any static <code>oru-catalog.json</code> directory URL (try <code>https://seyalco.github.io/Oru-Studio-Site/oru/oru-catalog.json</code>!) to browse curated independent writers, or explore websites recommended by authors you already follow via their <code>recommends</code> Webring.</li>
+          <li><strong>🔍 Global Offline Search:</strong> Search simultaneously across all your own Books, subscribed Feeds, and Saved items — completely offline.</li>
+          <li><strong>Starter Packs &amp; OPML:</strong> Export or import subscription bundles as <code>.oru-pack.json</code> or standard <code>OPML</code> files.</li>
+        </ul>
+
+        <h2>🔖 Saved — Your Personal Cache-Immortal Archive</h2>
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>🔖 Saved — Offline Articles, Quotes, Notes &amp; Promote to Topic</span>
+          </div>
+          <img src="./assets/screenshots/10-saved.png" alt="Oru Studio Saved personal archive showing quick capture bar, type and tag filters, pinned article with private note, and quote card" loading="lazy" />
+          <figcaption>Save any post, book page, or highlighted quote with private notes and `#tags`. Saved items are immune to cache resets and remain offline even if you unsubscribe from the original site.</figcaption>
+        </figure>
+
+        <p>
+          Think of <strong>🔖 Saved</strong> as an upgraded, local-first version of Telegram Saved Messages:
+        </p>
+        <ul>
+          <li><strong>Cache-Immortal:</strong> Cleaning or resetting site caches never deletes anything in Saved — its embedded text and referenced media are preserved independently.</li>
+          <li><strong>Promote to Topic:</strong> Click <strong>📥 Copy to Topic…</strong> on any Saved item to move it straight into one of your own editable books as a message so you can build on it.</li>
+          <li><strong>Starred Notes:</strong> Any message you star (★) inside your own books also appears automatically under the <strong>★ My Starred Notes</strong> filter.</li>
+        </ul>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#voice-and-media" data-chapter-link="voice-and-media">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">🎙️ Voice Diary &amp; TTS Sharing</span>
+          </a>
+          <a class="doc-pager-btn next" href="#storage-and-settings" data-chapter-link="storage-and-settings">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">💾 Storage Quotas &amp; Proxy</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 9: STORAGE QUOTAS, RULES & NETWORK PROXY
+           =============================================================== -->
+      <article id="storage-and-settings" class="doc-chapter" data-chapter="storage-and-settings">
+        <div class="doc-kicker">Workflows &amp; Use Cases · Chapter 9</div>
+        <h1>Offline Storage Quotas, Per-Site Rules &amp; Proxy Settings</h1>
+        <p class="doc-lead">
+          Stay in complete control of your disk space and mobile data — just like a mature messenger. Decide exactly which media types download automatically, cap per-file sizes, schedule auto-cleanup, and route internet requests through a local HTTP or SOCKS5 proxy when needed.
+        </p>
+
+        <figure class="doc-figure">
+          <div class="doc-figure-bar">
+            <span class="doc-dots"><span></span><span></span><span></span></span>
+            <span>⚙️ Settings — Preferences, Network Proxy &amp; Data, Media &amp; Cache Controls</span>
+          </div>
+          <img src="./assets/screenshots/11-settings.png" alt="Oru Studio Settings screen showing language preference, HTTP/SOCKS5 proxy configuration, and Data Media and Cache quota breakdown" loading="lazy" />
+          <figcaption>Configure global cache quotas, per-media auto-download limits, sync cadence, and optional HTTP/SOCKS5 proxy routing from <strong>⚙️ Settings</strong>.</figcaption>
+        </figure>
+
+        <h2>Controlling Media Downloads &amp; Disk Space</h2>
+        <ul>
+          <li><strong>Core Text Is Always Offline:</strong> HTML, articles, search indexes, and book structure are tiny and always kept locally so you can read on flights or slow networks.</li>
+          <li><strong>Per-Type Auto-Download Rules:</strong> Set independent rules for <strong>Photos</strong>, <strong>Audio / Voice</strong>, <strong>Videos</strong>, and <strong>Downloadable Files</strong> (for example: download photos under 2 MB automatically, skip videos automatically).</li>
+          <li><strong>One-Click On-Demand Fetch:</strong> Whenever a large image or video is skipped by your rule, Oru Studio displays a clean placeholder showing the filename and size — click it anytime to download just that single asset.</li>
+          <li><strong>Per-Subscription Overrides &amp; Pinning:</strong> Click <strong>⚙️ Rules</strong> on any card in <strong>📥 Offline Library</strong> to give that specific site custom media caps or <strong>📌 Pin offline</strong> so auto-cleanup never trims its media.</li>
+          <li><strong>Global Quota &amp; Auto-Cleanup TTL:</strong> Set a maximum total cache size (e.g., 5 GB) and retention window (e.g., 30 days) — older unpinned media is pruned cleanly while core text and <strong>🔖 Saved</strong> remain untouched.</li>
+        </ul>
+
+        <h2>Network &amp; Proxy Support</h2>
+        <p>
+          If your network requires a proxy to reach external websites or GitHub Pages, enable <strong>Use a proxy for internet requests</strong> in <strong>⚙️ Settings</strong> and pick a quick preset (<code>http://127.0.0.1:7890</code>, <code>socks5://127.0.0.1:1080</code>, or <code>socks5h://127.0.0.1:1080</code> for remote DNS). Click <strong>Test Connection</strong> to verify. Local Wi-Fi / LAN QR transfers automatically bypass the proxy.
+        </p>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#explore-and-saved" data-chapter-link="explore-and-saved">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">🧭 Explore, Subscriptions &amp; Saved</span>
+          </a>
+          <a class="doc-pager-btn next" href="#shortcuts" data-chapter-link="shortcuts">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">⌨️ Shortcuts &amp; Syntax</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 10: KEYBOARD SHORTCUTS & SYNTAX REFERENCE
+           =============================================================== -->
+      <article id="shortcuts" class="doc-chapter" data-chapter="shortcuts">
+        <div class="doc-kicker">Reference · Chapter 10</div>
+        <h1>Keyboard Shortcuts, Slash Commands &amp; Directive Syntax</h1>
+        <p class="doc-lead">
+          Navigate large multi-thousand-message notebooks effortlessly using keyboard shortcuts, the Command Palette, slash commands, and lightweight MDX directives.
+        </p>
+
+        <h2>Keyboard Shortcuts</h2>
+        <div class="doc-table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr><th>Shortcut</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Open <strong>Global Search &amp; Command Palette</strong> (jump to any topic, search messages, or trigger actions)</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>Create a new Topic in the current book</td></tr>
+              <tr><td><kbd>Enter</kbd></td><td>Send note in <strong>⚡ Instant Mode</strong> (configurable in ⚙️ Settings)</td></tr>
+              <tr><td><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Insert a new line inside the composer without sending</td></tr>
+              <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save changes while editing inside <strong>✨ Text-Maker</strong></td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Close any active modal, emoji picker, popover, or image lightbox</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Composer Autocomplete Triggers</h2>
+        <ul>
+          <li>Type <code>[[</code> inside the composer to search and insert live internal <strong>wiki-links</strong> (<code>[[topic-slug]]</code>) — Oru Studio automatically tracks backlinks in the Topic Inspector (<strong>ⓘ</strong>).</li>
+          <li>Type <code>/</code> at the start of a line to trigger quick <strong>Slash Commands</strong> (insert Callout, Quote, Checklist, Code Block, Quiz, Spoiler, etc.).</li>
+          <li>Use <code>#tag</code> in topic metadata or Saved items for instant sidebar and archive filtering.</li>
+        </ul>
+
+        <h2>Handy Native Directive Snippets (Text-Maker)</h2>
+        <div class="code-box">
+          <div class="code-box-head">
+            <span>MDX · Callout &amp; Interactive Quiz syntax</span>
+            <button class="btn btn-sm" type="button" data-copy-target="#docMdxSample">📋 Copy</button>
+          </div>
+          <pre id="docMdxSample">:::callout tip | Pro Tip
+You can link directly to another topic like [[project-atlas]] inside any callout.
+:::
+
+:::quiz q1 | What keeps .oru updates tiny? | 1
+- Re-downloading every video | That uses too much data.
+- Content-addressed SHA-256 delta sync | Correct! Only changed files transfer.
+:::</pre>
+        </div>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#storage-and-settings" data-chapter-link="storage-and-settings">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">💾 Storage Quotas &amp; Proxy</span>
+          </a>
+          <a class="doc-pager-btn next" href="#faq" data-chapter-link="faq">
+            <span class="doc-pager-label">Next Chapter →</span>
+            <span class="doc-pager-title">❓ Frequently Asked Questions</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- ===============================================================
+           CHAPTER 11: FREQUENTLY ASKED QUESTIONS (FAQ)
+           =============================================================== -->
+      <article id="faq" class="doc-chapter" data-chapter="faq">
+        <div class="doc-kicker">Reference · Chapter 11</div>
+        <h1>Frequently Asked Questions (FAQ)</h1>
+        <p class="doc-lead">
+          Quick, honest answers to the most common questions about creating <code>.oru</code> books, Android zero-PC workflows, syncing, storage limits, and privacy.
+        </p>
+
+        <div class="faq-filter-bar">
+          <input id="faqSearchInput" class="faq-search-input" type="search" placeholder="Search FAQ questions &amp; answers (e.g. Android, TTS, QR, DRM, 1 GB)..." aria-label="Search frequently asked questions" />
+        </div>
+
+        <div class="faq-group-title">General &amp; .oru Format</div>
+
+        <details class="faq-item" open>
+          <summary>How is an .oru file different from PDF or EPUB?</summary>
+          <div class="faq-answer">
+            PDFs are rigid print pages, and EPUBs struggle with modern interactive layouts, embedded voice/video players, RTL/LTR toggling, and incremental updates. An <code>.oru</code> file is a deterministic offline web archive: it supports rich interactive HTML/CSS/JS, instant zero-extract audio/video streaming, native Dark/Light themes, internal search, and SHA-256 delta updates — while remaining a single portable file you own forever.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why doesn't Oru Studio encrypt or DRM-lock .oru files?</summary>
+          <div class="faq-answer">
+            Because a rendered HTML book displayed on a reader's screen can always be screenshotted or exported anyway — DRM only makes legitimate readers suffer and risks locking you out of your own archive. Instead, Oru Studio protects authors naturally: your raw editable Astro/Studio source stays private on your device, while readers receive only the compiled Read-Only <code>.oru</code> output.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can Oru Studio handle very large archives (e.g., 1+ GB with thousands of messages and voice notes)?</summary>
+          <div class="faq-answer">
+            Yes. Oru Studio paginates topic streams, caches workspace metadata in memory, and packs media files in uncompressed <code>STORE</code> mode so audio and video stream directly from inside the <code>.oru</code> archive via HTTP <code>206 Range</code> without unpacking the archive to disk. Real-world tests with 3,100+ messages and 1.2 GB of media open smoothly.
+          </div>
+        </details>
+
+        <div class="faq-group-title">Creating .oru Books &amp; Zero-PC Android</div>
+
+        <details class="faq-item">
+          <summary>Do I need Node.js or Astro installed to create an .oru book?</summary>
+          <div class="faq-answer">
+            <strong>No!</strong> Oru Studio ships with a fast, built-in Rust Zero-Node Book Renderer as well as the Folder Site Builder and <code>.zip</code> importer. You only need Node.js / Astro if you intentionally choose to customize a book's raw Astro template and run <em>Custom Astro Build</em>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I create and publish a custom static website using only my Android phone?</summary>
+          <div class="faq-answer">
+            Yes! Open <strong>📥 Offline Library → 📁 Build Site (Files / AI)</strong> on Android, create a site folder, and either upload individual files (<code>index.html</code>, <code>style.css</code>, images) or paste HTML/CSS generated by any AI assistant directly into the built-in editor. Every save auto-packs a valid <code>.oru</code> book that you can preview offline, export as <code>.oru</code> or <code>.zip</code>, or share via QR code.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>My static site .zip has links like href="/about" or src="/assets/img.png". Will they break offline?</summary>
+          <div class="faq-answer">
+            No. When you import a <code>.zip</code> into Oru Studio (via <code>oru-maker-core</code>), root-absolute HTML and CSS URLs are automatically rewritten into clean relative paths, and single wrapper folders (like <code>dist/index.html</code>) are unwrapped automatically.
+          </div>
+        </details>
+
+        <div class="faq-group-title">Sync, QR Sharing &amp; Storage</div>
+
+        <details class="faq-item">
+          <summary>When an author updates a 200 MB book, do subscribers have to re-download all 200 MB?</summary>
+          <div class="faq-answer">
+            No — as long as the release includes <code>oru-sync.json</code> and <code>objects/</code> (which Oru Studio generates automatically when you publish). Subscribers reuse every unchanged file from their existing local <code>.oru</code> archive via SHA-256 hash matching and download only the newly added or edited files.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I share a book from my laptop to my Android phone without uploading it to any cloud?</summary>
+          <div class="faq-answer">
+            Click the top-left Oru Book Logo → <strong>📱 Share QR</strong> and pick the <strong>📡 Local Wi-Fi (Instant)</strong> tab. Keep both devices on the same Wi-Fi network, open Oru Studio on Android, tap <strong>Scan QR / Paste Link</strong>, and scan the code. Your phone subscribes directly over your local network — zero cloud server involved.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I transfer my editable book (including Astro source) to my own second device?</summary>
+          <div class="faq-answer">
+            By default, QR sharing sends a safe Read-Only offline copy. Inside the <strong>Share QR</strong> dialog, check the advanced option <strong>"Also include editable Astro source"</strong> before scanning — the receiving device will import the full editable vault instead of a Read-Only subscription.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I stop a subscription from eating my mobile data or phone storage?</summary>
+          <div class="faq-answer">
+            Open <strong>⚙️ Settings → Data, Media &amp; Cache</strong> (or click <strong>⚙️ Rules</strong> on a specific subscription card). You can cap or disable automatic downloads for videos, large images, or files, set a global cache quota, and enable TTL auto-cleanup. Skipped media stays as lightweight one-tap download placeholders.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>If I clear the cache or unsubscribe from a site, will my 🔖 Saved bookmarks disappear?</summary>
+          <div class="faq-answer">
+            <strong>Never.</strong> Items in <strong>🔖 Saved</strong> (articles, quotes, clippings, and their saved media) are stored in an independent cache-immortal archive. Clearing site caches, hitting a storage quota, or removing a subscription will never delete your Saved items.
+          </div>
+        </details>
+
+        <div class="faq-group-title">Media, Websites &amp; Privacy</div>
+
+        <details class="faq-item">
+          <summary>How do I send a recorded voice memo to a Whisper / TTS / transcription app?</summary>
+          <div class="faq-answer">
+            Tap the <strong>📤</strong> button directly on the voice player (or right-click the voice memo in the Topic Stream, Inspector, or Media Vault and pick <strong>Share to App / TTS…</strong>). On Android, the native Share Sheet lets you pick Whisper or any app directly; on Desktop, Oru Studio reveals the audio file in your file manager and copies its path to your clipboard.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I make my own Astro website Level-2 Oru-compatible?</summary>
+          <div class="faq-answer">
+            Publish an <code>oru-feed.json</code> pointing to your compiled <code>.oru</code> archive and advertise it in your site's <code>&lt;head&gt;</code> with <code>&lt;link rel="alternate" type="application/oru+json" href="/oru/oru-feed.json" /&gt;</code>. You can inspect <a href="https://github.com/seyalco/Oru-Studio-Site/blob/main/scripts/build-oru.sh" target="_blank" rel="noopener noreferrer">this website's own build-oru.sh</a> or the <a href="https://github.com/seyalco/Oru-Studio/blob/main/docs/oru-compatible-sites.md" target="_blank" rel="noopener noreferrer">Oru-Compatible Sites Spec</a> for a complete working reference.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Does Oru Studio require an account, telemetry, or a central server?</summary>
+          <div class="faq-answer">
+            No. Oru Studio is 100% open-source (Apache-2.0), local-first, and runs completely on your own device with zero accounts, zero analytics, and zero central servers. Network requests happen only to the specific URLs, feeds, or catalogs you explicitly choose to follow.
+          </div>
+        </details>
+
+        <p id="faqEmptyMsg" class="docs-nav-empty" hidden>No FAQ entries matched your search query.</p>
+
+        <div class="doc-pager">
+          <a class="doc-pager-btn" href="#shortcuts" data-chapter-link="shortcuts">
+            <span class="doc-pager-label">← Previous</span>
+            <span class="doc-pager-title">⌨️ Shortcuts &amp; Syntax</span>
+          </a>
+          <a class="doc-pager-btn next" href="./guides.html">
+            <span class="doc-pager-label">Keep Exploring →</span>
+            <span class="doc-pager-title">🤖 Guides &amp; AI Recipes</span>
+          </a>
+        </div>
+      </article>
+
+    </main>
+  </div>
+
+  <!-- FULLSCREEN SCREENSHOT LIGHTBOX -->
+  <div id="docLightbox" class="doc-lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+    <button id="docLightboxClose" class="doc-lightbox-close" type="button">✕ Close (Esc)</button>
+    <img id="docLightboxImg" src="" alt="" />
+    <div id="docLightboxCap" class="doc-lightbox-caption"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Oru Studio</strong> · Apache-2.0 · Illustrated English Documentation Handbook</div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="./index.html">Home</a>
+        <a href="./story.html">Story</a>
+        <a href="./guides.html">Guides</a>
+        <a href="./use-cases.html">Use Cases</a>
+        <a href="https://github.com/seyalco/Oru-Studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/site.js"></script>
+  <script src="./assets/docs.js"></script>
+</body>
+</html>

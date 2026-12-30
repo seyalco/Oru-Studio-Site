@@ -15,7 +15,7 @@ site_dir = r"$SITE_DIR"
 out_dir = r"$ORU_OUT_DIR"
 base_url = r"$BASE_URL".rstrip("/")
 now_iso = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-edition = datetime.datetime.now(datetime.timezone.utc).strftime("v%Y-%m-%d")
+edition = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 
 # 1. Collect all site files (excluding site/oru/ to prevent recursion)
 collected = []
@@ -58,6 +58,7 @@ manifest = {
     },
     "toc": [
         {"title": "Home (English)", "locale": "en", "path": "site/index.html"},
+        {"title": "Documentation Handbook (Illustrated)", "locale": "en", "path": "site/docs.html"},
         {"title": "The Story", "locale": "en", "path": "site/story.html"},
         {"title": "Guides & AI Recipes", "locale": "en", "path": "site/guides.html"},
         {"title": "Use Cases", "locale": "en", "path": "site/use-cases.html"},
@@ -77,7 +78,7 @@ out_oru = os.path.join(out_dir, "oru-studio-site.oru")
 stored_exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".woff2", ".mp3", ".ogg", ".opus", ".mp4", ".webm"}
 with zipfile.ZipFile(out_oru, "w") as zf:
     zf.writestr(
-        "oru.manifest.json",
+        "manifest.json",
         json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8"),
         compress_type=zipfile.ZIP_DEFLATED,
     )
